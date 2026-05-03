@@ -472,6 +472,7 @@ def run_research_pipeline_ui(topic: str):
         return state
 
     # ── Step 2: Reader ──
+    time.sleep(2) # Cooldown for rate limit
     statuses = refresh_pipeline(idx_active=1, idx_done_list=[0])
     append_log("[ READER ] Launching reader agent...")
     try:
@@ -493,6 +494,7 @@ def run_research_pipeline_ui(topic: str):
     render_results(state)
 
     # ── Step 3: Writer ──
+    time.sleep(2) # Cooldown for rate limit
     statuses = refresh_pipeline(idx_active=2, idx_done_list=[0, 1])
     append_log("[ WRITER ] Composing research report...")
     try:
@@ -513,6 +515,7 @@ def run_research_pipeline_ui(topic: str):
     render_results(state)
 
     # ── Step 4: Critic ──
+    time.sleep(2) # Cooldown for rate limit
     statuses = refresh_pipeline(idx_active=3, idx_done_list=[0, 1, 2])
     append_log("[ CRITIC ] Running critique pass...")
     try:
